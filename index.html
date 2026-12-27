@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard IPM Indonesia 2025–2026</title>
+<meta name="description" content="Perbandingan Indeks Pembangunan Manusia 38 provinsi Indonesia, 2025 dan 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a5f8a'/%3E%3Cpath d='M8 24v-6M16 24V13M24 24V8' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/chart.umd.js"></script>
+<script defer src="data/ipm-data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="wrap head">
+  <div>
+    <h1>Indeks Pembangunan Manusia Indonesia</h1>
+    <p class="lede" id="lede"></p>
+  </div>
+  <nav aria-label="Navigasi"><a href="#peta">Peta</a><a href="#peringkat">Peringkat</a><a href="#perubahan">Perubahan</a><a href="#data">Data</a><a href="#sumber">Sumber</a></nav>
+</header>
+
+<div class="filterbar"><div class="wrap filters">
+  <fieldset class="seg"><legend>Tahun</legend>
+    <label><input type="radio" name="year" value="2025"><span>2025</span></label>
+    <label><input type="radio" name="year" value="2026" checked><span>2026</span></label>
+  </fieldset>
+  <label class="field">Wilayah <select id="region"></select></label>
+  <span class="scope" id="scope" aria-live="polite"></span>
+  <button type="button" id="reset" hidden>Hapus filter</button>
+</div></div>
+
+<main class="wrap">
+  <section class="kpis" aria-label="Indikator utama" id="kpis"></section>
+
+  <section class="grid map-grid" id="peta">
+    <article class="panel">
+      <h2>Peta IPM provinsi, <span data-year></span></h2>
+      <p class="sub">Satu kotak mewakili satu provinsi, disusun mendekati letak geografisnya. Pilih kotak untuk melihat rinciannya.<span class="swipe"> Geser ke kanan untuk wilayah timur.</span></p>
+      <div class="legend" id="legend"></div>
+      <div class="map-scroll"><div class="map" id="map"></div></div>
+    </article>
+    <aside class="panel detail" id="detail" aria-live="polite"></aside>
+  </section>
+
+  <section class="grid two">
+    <article class="panel">
+      <h2>Jarak provinsi tertinggi dan terendah</h2>
+      <p class="sub" id="line-sub"></p>
+      <div class="plot" style="height:270px"><canvas id="line" role="img" aria-label="Garis IPM nasional, provinsi tertinggi, dan provinsi terendah, 2025 dan 2026"></canvas></div>
+      <p class="note">Dua titik waktu belum cukup untuk menyebut tren jangka panjang.</p>
+    </article>
+    <article class="panel">
+      <h2>Kategori IPM, <span data-year></span></h2>
+      <p class="sub" id="cat-sub"></p>
+      <div class="donut"><div class="plot"><canvas id="cats" role="img" aria-label="Jumlah provinsi menurut kategori IPM"></canvas></div><table class="mini" id="cat-table"></table></div>
+      <p class="note" id="moved"></p>
+    </article>
+  </section>
+
+  <article class="panel" id="peringkat">
+    <div class="phead"><div><h2>Peringkat IPM, <span data-year></span></h2><p class="sub">Warna batang menunjukkan kategori. Garis putus-putus adalah angka nasional.</p></div>
+      <label class="field">Tampilkan <select id="rank-mode"><option value="top">10 tertinggi</option><option value="bottom">10 terendah</option><option value="all">Semua</option></select></label></div>
+    <div class="plot" id="rank-wrap"><canvas id="rank" role="img" aria-label="Peringkat IPM provinsi"></canvas></div>
+  </article>
+
+  <section class="grid two" id="perubahan">
+    <article class="panel">
+      <div class="phead"><div><h2>Kenaikan 2025 ke 2026</h2><p class="sub">Dalam poin IPM. Garis putus-putus adalah kenaikan nasional.</p></div>
+        <label class="field">Tampilkan <select id="change-mode"><option value="top">10 terbesar</option><option value="bottom">10 terkecil</option><option value="all">Semua</option></select></label></div>
+      <div class="plot" id="change-wrap"><canvas id="change" role="img" aria-label="Kenaikan IPM provinsi"></canvas></div>
+    </article>
+    <article class="panel">
+      <h2>Titik awal dan kenaikan</h2>
+      <p class="sub" id="scatter-sub"></p>
+      <div class="plot" style="height:385px"><canvas id="scatter" role="img" aria-label="Sebaran IPM 2025 terhadap kenaikan IPM"></canvas></div>
+    </article>
+  </section>
+
+  <article class="panel" id="data">
+    <div class="phead"><div><h2>Data lengkap</h2><p class="sub" id="count" aria-live="polite"></p></div>
+      <div class="tools"><label class="field">Cari provinsi <input type="search" id="search" placeholder="Contoh: Papua"></label><button type="button" id="csv">Unduh CSV</button></div></div>
+    <div class="table-scroll"><table class="full"><thead><tr id="thead"></tr></thead><tbody id="rows"></tbody></table></div>
+  </article>
+
+  <section class="source" id="sumber">
+    <h2>Sumber dan cara membaca</h2>
+    <p>IPM merangkum kesehatan, pendidikan, dan standar hidup layak dalam skala 0–100. Data memakai metode baru dengan umur harapan hidup hasil Long Form SP2020. Angka Indonesia adalah agregat resmi, bukan rata-rata 38 provinsi.</p>
+    <p>Kategori: rendah di bawah 60, sedang 60 sampai di bawah 70, tinggi 70 sampai di bawah 80, sangat tinggi 80 ke atas. Pengelompokan wilayah dibuat untuk dashboard ini. Selisih tertinggi dan terendah hanya menggambarkan dua provinsi ekstrem, bukan ketimpangan keseluruhan.</p>
+    <p>Angka nasional, jumlah provinsi per kategori, provinsi tertinggi dan terendah, serta tiga kenaikan terbesar cocok dengan rilis BPS 5 November 2026. Angka provinsi lainnya ditampilkan sesuai berkas CSV dan belum dicocokkan satu per satu.</p>
+    <p><a href="https://www.bps.go.id/id/pressrelease/2026/11/05/171255/indeks-pembangunan-manusia-ipm-indonesia-tahun-2026-mencapai-76-59-meningkat-0-69-poin-dibandingkan-tahun-sebelumnya-yang-sebesar-75-90.html" target="_blank" rel="noopener">Rilis BPS IPM 2026</a> · <a href="https://www.bps.go.id/publication/2026/04/24/f96755ab0e48765d028c0462/indeks-pembangunan-manusia-2025.html" target="_blank" rel="noopener">Publikasi BPS IPM 2025</a> · <a href="data/ipm_2025_raw.csv" download>CSV 2025</a> · <a href="data/ipm_2026_raw.csv" download>CSV 2026</a></p>
+  </section>
+</main>
+<footer class="wrap foot">CAK4XBB3 Visualisasi Data, Telkom University</footer>
+</body>
+</html>
