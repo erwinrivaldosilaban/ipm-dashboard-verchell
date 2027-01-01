@@ -11,7 +11,7 @@ const wilayah = {
 };
 
 // posisi kotak di peta: [singkatan, kolom, baris]
-// diatur manual supaya mirip letak di peta Indonesia
+// posisi kotak provinsi disusun dengan bantuan AI berdasarkan letak geografis Indonesia
 const posisiPeta = {
   'ACEH': ['ACEH', 1, 1],
   'SUMATERA UTARA': ['SUMUT', 2, 2],
