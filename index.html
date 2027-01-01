@@ -7,8 +7,7 @@
 <meta name="description" content="Perbandingan Indeks Pembangunan Manusia 38 provinsi Indonesia, 2025 dan 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a5f8a'/%3E%3Cpath d='M8 24v-6M16 24V13M24 24V8' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
-<script defer src="vendor/chart.umd.js"></script>
-<script defer src="data/ipm-data.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -85,12 +84,15 @@
 
   <section class="source" id="sumber">
     <h2>Sumber dan cara membaca</h2>
-    <p>IPM merangkum kesehatan, pendidikan, dan standar hidup layak dalam skala 0–100. Data memakai metode baru dengan umur harapan hidup hasil Long Form SP2020. Angka Indonesia adalah agregat resmi, bukan rata-rata 38 provinsi.</p>
-    <p>Kategori: rendah di bawah 60, sedang 60 sampai di bawah 70, tinggi 70 sampai di bawah 80, sangat tinggi 80 ke atas. Pengelompokan wilayah dibuat untuk dashboard ini. Selisih tertinggi dan terendah hanya menggambarkan dua provinsi ekstrem, bukan ketimpangan keseluruhan.</p>
+    <p>IPM (Indeks Pembangunan Manusia) mengukur kualitas hidup dari kesehatan, pendidikan, dan standar hidup layak, dengan skala 0–100. Data berasal dari BPS (metode baru, Long Form SP2020). Angka Indonesia diambil dari BPS, bukan rata-rata provinsi.</p>
+    <p>Kategori IPM: sangat tinggi (80 ke atas), tinggi (70 sampai di bawah 80), sedang (60 sampai di bawah 70), dan rendah (di bawah 60). Pembagian wilayah kami buat sendiri untuk filter.</p>
     <p>Angka nasional, jumlah provinsi per kategori, provinsi tertinggi dan terendah, serta tiga kenaikan terbesar cocok dengan rilis BPS 5 November 2026. Angka provinsi lainnya ditampilkan sesuai berkas CSV dan belum dicocokkan satu per satu.</p>
-    <p><a href="https://www.bps.go.id/id/pressrelease/2026/11/05/171255/indeks-pembangunan-manusia-ipm-indonesia-tahun-2026-mencapai-76-59-meningkat-0-69-poin-dibandingkan-tahun-sebelumnya-yang-sebesar-75-90.html" target="_blank" rel="noopener">Rilis BPS IPM 2026</a> · <a href="https://www.bps.go.id/publication/2026/04/24/f96755ab0e48765d028c0462/indeks-pembangunan-manusia-2025.html" target="_blank" rel="noopener">Publikasi BPS IPM 2025</a> · <a href="data/ipm_2025_raw.csv" download>CSV 2025</a> · <a href="data/ipm_2026_raw.csv" download>CSV 2026</a></p>
+    <p><a href="https://www.bps.go.id/id/pressrelease/2026/11/05/171255/indeks-pembangunan-manusia-ipm-indonesia-tahun-2026-mencapai-76-59-meningkat-0-69-poin-dibandingkan-tahun-sebelumnya-yang-sebesar-75-90.html" target="_blank" rel="noopener">Rilis BPS IPM 2026</a> · <a href="https://www.bps.go.id/publication/2026/04/24/f96755ab0e48765d028c0462/indeks-pembangunan-manusia-2025.html" target="_blank" rel="noopener">Publikasi BPS IPM 2025</a> · <a href="https://www.bps.go.id/id/statistics-table/3/V25GaFNHaExaMnhITm1sWmRrUlJZelJzYUc1SGR6MDkjMyMwMDAw/indeks-pembangunan-manusia-menurut-provinsi.html" target="_blank" rel="noopener">Tabel Statistik BPS</a> · <a href="data/ipm-provinsi-2025-bps-lf2020.csv" download>CSV 2025</a> · <a href="data/ipm-provinsi-2026-bps-lf2020.csv" download>CSV 2026</a></p>
   </section>
 </main>
-<footer class="wrap foot">CAK4XBB3 Visualisasi Data, Telkom University</footer>
+<footer class="wrap foot">
+  <p>CAK4XBB3 Visualisasi Data, Telkom University</p>
+  <p>Dimas Bagus Firmansyah (2311102002) · Erwin Rivaldo Silaban (2311102248) · D'sharlendita Febianda Aurelia (2311102069) · Zefanya Brana Tertius Tarigan (2311102028)</p>
+</footer>
 </body>
 </html>
